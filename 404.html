@@ -61,17 +61,16 @@
 				margin-top: 0.125rem;
 			}
 		</style>
+		<script>
+			// svelte-draw moved to its author's pages: a page of it forwards to the same page there.
+			if (location.pathname.startsWith('/svelte-draw'))
+				location.replace('https://docs.simon-lund.com' + location.pathname + location.search + location.hash);
+		</script>
 	</head>
 	<body>
 		<main>
 			<h1>There is no page here.</h1>
 			<p>The address may have changed. <a href="/">All documentation</a>.</p>
-			<ul>
-				<li>
-					<a href="/svelte-draw/">Klementine Draw</a>
-					<p>An infinite canvas for Svelte.</p>
-				</li>
-			</ul>
 		</main>
 	</body>
 </html>
