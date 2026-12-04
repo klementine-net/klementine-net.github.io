@@ -1,0 +1,1 @@
+import{t as e}from"../chunks/P3Pd_6ND.js";import{t}from"../chunks/B0jfwYkZ.js";import{n}from"../chunks/smFkzvJ0.js";import{R as r,X as i,j as a,z as o}from"../chunks/BbLLspxc.js";var s=e({load:()=>c});function c({params:e}){let r=n(e.library);return r||t(404,`Not found`),{library:r}}function l(e,t){var n=o(),s=i(n);a(s,()=>t.children),r(e,n)}export{l as component,s as universal};

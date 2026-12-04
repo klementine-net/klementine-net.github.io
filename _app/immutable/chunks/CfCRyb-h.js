@@ -1,0 +1,1 @@
+var e=null;function t(t){e=t}var n=class{#e;#t=new Set;constructor(e){this.#e=e}get(){return e?.(this),this.#e}peek(){return this.#e}set(e){if(!Object.is(e,this.#e)){this.#e=e;for(let e of[...this.#t])e()}}update(e){this.set(e(this.#e))}listen(e){return this.#t.add(e),()=>this.#t.delete(e)}};function r(e){return new n(e)}export{t as n,r as t};

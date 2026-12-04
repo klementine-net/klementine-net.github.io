@@ -1,0 +1,5 @@
+# docs.klementine.net: everything may be indexed.
+User-agent: *
+Disallow:
+
+Sitemap: https://docs.klementine.net/sitemap.xml

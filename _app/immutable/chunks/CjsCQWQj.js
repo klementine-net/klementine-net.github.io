@@ -1,0 +1,1 @@
+var e={name:`Klementine`,title:`Klementine Docs`,url:`https://docs.klementine.net`,home:`https://klementine.net`,github:`https://github.com/klementine-net`};export{e as t};

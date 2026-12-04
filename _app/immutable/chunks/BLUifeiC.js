@@ -1,0 +1,1 @@
+import{bt as e,yt as t}from"./BbLLspxc.js";var n=Symbol.for(`phosphor-svelte:ctx`);function r(){return e(n)?t(n):{}}export{r as t};

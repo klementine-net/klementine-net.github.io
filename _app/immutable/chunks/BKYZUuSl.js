@@ -1,0 +1,1 @@
+import{t as e}from"./P3Pd_6ND.js";import{c as t,s as n}from"./BbLLspxc.js";import{t as r}from"./iEWT1sFC.js";var i=e({default:()=>o}),a=new Set([`$$slots`,`$$events`,`$$legacy`]);function o(e,i){let o=n(i,a);r(e,t(()=>o,{weight:`fill`}))}export{i as n,o as t};
