@@ -1,0 +1,5 @@
+{
+	"name": "marked",
+	"version": "0.0.0",
+	"description": "A made-up library for the tests of scripts/sync.ts. It is named after a package the site has installed, since a library's package must be."
+}

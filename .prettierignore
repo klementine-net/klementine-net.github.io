@@ -1,0 +1,6 @@
+.svelte-kit
+build
+content
+.cache
+pictures
+pnpm-lock.yaml

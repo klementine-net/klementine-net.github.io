@@ -1,0 +1,22 @@
+[
+	{
+		"name": "svelte-draw",
+		"repository": "klementine-net/svelte-draw",
+		"ref": "565e6ac365eaf9a84444f4f1436f839987aa2748"
+	},
+	{
+		"name": "svelte-sheet",
+		"repository": "klementine-net/svelte-sheet",
+		"ref": "v0.1.0"
+	},
+	{
+		"name": "svelte-board",
+		"repository": "klementine-net/svelte-board",
+		"ref": "v0.2.0"
+	},
+	{
+		"name": "hyades",
+		"repository": "klementine-net/hyades",
+		"ref": "86488d6b24f1adcfb80762dd1b4cd971a6debe4b"
+	}
+]

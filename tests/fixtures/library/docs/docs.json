@@ -1,0 +1,37 @@
+{
+	"$schema": "https://docs.klementine.net/schema/docs.schema.json",
+	"standard": 1,
+	"name": "fixture",
+	"tagline": "A made-up library.",
+	"description": "A made-up library for the tests.",
+	"package": "marked",
+	"repository": "https://github.com/example/fixture",
+	"icon": "static/favicon.svg",
+	"navigation": [
+		{
+			"title": "Start",
+			"pages": [
+				{ "path": "", "title": "Introduction", "summary": "What it is." },
+				{ "path": "guide", "title": "Guide", "summary": "How to use it." },
+				{
+					"path": "features",
+					"title": "Features",
+					"summary": "What is built.",
+					"from": "FEATURES.md"
+				}
+			]
+		}
+	],
+	"api": [
+		{
+			"id": "Thing",
+			"class": "Thing",
+			"file": "src/thing.ts",
+			"sections": true,
+			"firstSection": "State"
+		},
+		{ "id": "Flat", "class": "Thing", "file": "src/thing.ts" },
+		{ "id": "components", "components": true, "file": "src/index.ts" }
+	],
+	"demo": { "app": "examples/app" }
+}

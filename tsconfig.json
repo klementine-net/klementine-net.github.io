@@ -1,0 +1,10 @@
+{
+	"extends": "$app/tsconfig",
+	"include": ["src", "tests", "scripts", "content/*/docs", "*"],
+	"compilerOptions": {
+		"strict": true,
+		"allowImportingTsExtensions": true,
+		"resolveJsonModule": true,
+		"types": ["$app/types", "node"]
+	}
+}

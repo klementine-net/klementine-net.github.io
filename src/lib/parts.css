@@ -1,0 +1,205 @@
+/*
+ * The site's few controls: a button in three kinds, and the phone's menu. Plain classes on
+ * the site's paper and ink (app.css).
+ */
+
+.button {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 40px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 9999px;
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.25rem;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	transition:
+		background-color 140ms,
+		scale 140ms;
+}
+.button svg {
+	width: 18px;
+	height: 18px;
+}
+.button:active {
+	scale: 0.97;
+}
+/* The one button that matters on a page: filled with ink. */
+.button[data-kind='primary'] {
+	background: var(--ink);
+	color: var(--paper);
+	box-shadow:
+		0 0 0 1px var(--line),
+		0 1px 2px light-dark(rgb(36 35 29 / 0.16), rgb(0 0 0 / 0.5));
+}
+.button[data-kind='primary']:hover {
+	background: color-mix(in oklab, var(--ink) 88%, var(--paper));
+}
+/* A small one beside something: a key on the page. */
+.button[data-kind='key'] {
+	gap: 4px;
+	height: 28px;
+	padding: 0 10px;
+	background: var(--key);
+	color: var(--ink);
+	box-shadow:
+		inset 0 1px 0 light-dark(rgb(255 255 255 / 0), rgb(255 248 235 / 0.08)),
+		0 0 0 1px var(--line),
+		0 1px 2px light-dark(rgb(36 35 29 / 0.16), rgb(0 0 0 / 0.5));
+	font-size: 0.8125rem;
+	line-height: 1rem;
+	letter-spacing: 0.01em;
+}
+.button[data-kind='key'] svg {
+	width: 16px;
+	height: 16px;
+}
+.button[data-kind='key']:hover {
+	background: color-mix(in oklab, var(--key) 92%, var(--ink));
+}
+/* A quiet one: words and an icon, a wash when pointed at. */
+.button[data-kind='quiet'] {
+	padding: 0 12px;
+	background: transparent;
+	color: var(--ink);
+}
+.button[data-kind='quiet']:hover {
+	background: color-mix(in oklab, var(--recess) 60%, transparent);
+}
+
+/* The phone's menu: a sheet from the right over a veil of paper. */
+.sheet-veil {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	background: var(--paper-veil);
+	backdrop-filter: blur(6px);
+	transition: opacity 320ms;
+	@starting-style {
+		opacity: 0;
+	}
+}
+.sheet {
+	position: fixed;
+	inset: 0 0 0 48px;
+	z-index: 50;
+	display: flex;
+	flex-direction: column;
+	max-width: 440px;
+	margin-left: auto;
+	padding-top: max(20px, env(safe-area-inset-top));
+	border-radius: 28px 0 0 28px;
+	corner-shape: squircle;
+	background: var(--layer);
+	box-shadow:
+		0 0 0 1px var(--line-strong),
+		-16px 0 40px -16px light-dark(rgb(36 35 29 / 0.2), rgb(0 0 0 / 0.7));
+	color: var(--ink);
+	outline: none;
+	transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	@starting-style {
+		translate: 100%;
+	}
+}
+.sheet-title {
+	flex: none;
+	padding: 0 16px 12px;
+	font-size: var(--type-title);
+	font-weight: 500;
+	line-height: var(--type-title-leading);
+	letter-spacing: -0.005em;
+}
+.sheet-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2rem;
+	min-height: 0;
+	padding: 0 16px 2rem;
+	overflow-y: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+	.sheet {
+		transition: none;
+	}
+}
+
+/* A key with nothing but an icon on it. It is small; what a finger can hit around it is not. */
+.button[data-kind='key'][data-shape='square'] {
+	width: 28px;
+	padding: 0;
+}
+.button[data-kind='key'][data-shape='square']::before {
+	content: '';
+	position: absolute;
+	inset: -8px;
+}
+
+/* A menu: a floating layer under what opened it (the header's list of libraries). */
+.menu {
+	z-index: 50;
+	min-width: 17rem;
+	padding: 6px;
+	border-radius: var(--radius-md);
+	background: var(--layer);
+	box-shadow:
+		0 0 0 1px var(--line-strong),
+		0 12px 32px -8px light-dark(rgb(36 35 29 / 0.24), rgb(0 0 0 / 0.7));
+	color: var(--ink);
+}
+/* The list itself shows no ring when it takes the keys: the entry the keys are on is marked. */
+.menu,
+.menu:focus-visible,
+.menu-item:focus-visible {
+	outline: none;
+}
+.menu-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 8px 12px 8px 8px;
+	border-radius: var(--radius-xs);
+	outline: none;
+	cursor: pointer;
+}
+.menu-item[data-highlighted] {
+	background: color-mix(in oklab, var(--recess) 70%, transparent);
+}
+/* The place of the mark that says which one you are in; empty for the others. */
+.menu-mark {
+	flex: none;
+	width: 16px;
+	height: 20px;
+	display: inline-flex;
+	align-items: center;
+}
+.menu-mark svg {
+	width: 14px;
+	height: 14px;
+}
+.menu-name {
+	display: block;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.25rem;
+}
+.menu-note {
+	display: block;
+	font-size: var(--type-label);
+	line-height: 1.125rem;
+	color: var(--ink2);
+}
+.menu-rule {
+	height: 1px;
+	margin: 6px 8px;
+	background: var(--line);
+}

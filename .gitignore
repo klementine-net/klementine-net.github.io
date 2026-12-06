@@ -1,0 +1,12 @@
+node_modules
+.svelte-kit
+build
+# What scripts/sync.ts pulls from the libraries' repositories: their docs, their demo apps, and
+# what is generated from their sources.
+content
+.cache
+# Where a library is checked out on this machine, when it is not a sibling folder of its name.
+libraries.local.json
+# What the browser tests saw: pictures of the last run.
+pictures
+vite.config.js.timestamp-*
