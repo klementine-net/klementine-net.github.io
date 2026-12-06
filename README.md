@@ -3,13 +3,16 @@
 One documentation website for Klementine's open-source libraries, at
 [docs.klementine.net](https://docs.klementine.net). Each library keeps its documentation in its
 own repository, beside the code. This repository is the website: it pulls every library's docs
-by a written standard and builds one folder of static files.
+by a written standard and builds one folder of static files. Its source is the branch `main`;
+the built files are the branch `gh-pages`, which GitHub Pages serves.
 
 > [!WARNING]
 > **Early development.** The site and its standard are new. The libraries it shows are
-> [svelte-draw](https://github.com/klementine-net/svelte-draw) and
-> [svelte-sheet](https://github.com/klementine-net/svelte-sheet). Built with AI coding agents
-> (Claude Code), directed by the project's maintainers.
+> [svelte-draw](https://github.com/klementine-net/svelte-draw),
+> [svelte-sheet](https://github.com/klementine-net/svelte-sheet),
+> [svelte-board](https://github.com/klementine-net/svelte-board) and
+> [hyades](https://github.com/klementine-net/hyades). Built with AI coding agents (Claude
+> Code), directed by the project's maintainers.
 
 ## How it works
 
@@ -79,9 +82,13 @@ in `libraries.json`.
 ## Publishing
 
 ```sh
-scripts/publish.sh                            # a dry run: builds what would go out, pushes nothing
-scripts/publish.sh --push <remote> [branch]   # pushes the built folder as the one commit of a branch
+scripts/publish.sh                 # a dry run: builds what would go out, pushes nothing
+scripts/publish.sh --push origin   # pushes the built folder as the one commit of gh-pages
 ```
+
+The pages are never on `main`: a publish replaces its branch with one commit, so the script
+refuses `main` of this repository. Another remote or branch can be named
+(`--push <remote> [branch]`).
 
 What goes out is always built from the libraries' repositories on GitHub, at their refs (and,
 for a library that has no `docs/` folder yet, from `proposed/` here). The published pages count

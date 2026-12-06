@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Builds the whole site as it goes out and, when told to, publishes it: the folder of static
-# files becomes the one commit of a branch that GitHub Pages serves.
+# files becomes the one commit of a branch that GitHub Pages serves. In this repository that
+# branch is gh-pages; main is the site's source.
 #
 #   scripts/publish.sh                          # a dry run: builds what would go out into a
 #                                               # folder and says where it is; pushes nothing
 #   scripts/publish.sh --push <remote> [branch] # builds, then pushes the folder to <remote>
 #                                               # (a URL or a remote's name) as <branch>
-#                                               # ("main" when left out), replacing what is there
+#                                               # ("gh-pages" when left out), replacing what is
+#                                               # there
 #
 # What goes out is built from GitHub, never from a library's checkout on this machine: every
 # library's repository at the ref libraries.json names, each as the package installed from npm
@@ -17,12 +19,25 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 push=""
-branch="main"
+branch="gh-pages"
 if [ "${1:-}" = "--push" ]; then
 	push="${2:?--push needs a remote: scripts/publish.sh --push <remote> [branch]}"
-	branch="${3:-main}"
+	branch="${3:-gh-pages}"
 elif [ $# -gt 0 ]; then
 	echo "Not understood: $*. See the top of scripts/publish.sh." >&2
+	exit 1
+fi
+
+# Where the push goes: the remote's address when a remote was named, the URL as given otherwise.
+own="klementine-net/klementine-net.github.io"
+url="$push"
+if [ -n "$push" ] && git -C "$root" remote get-url "$push" >/dev/null 2>&1; then
+	url="$(git -C "$root" remote get-url "$push")"
+fi
+# A publish replaces its branch with one commit. On main of this repository that would be the
+# site's source gone, so it is refused before anything is built.
+if [ -n "$push" ] && [ "$branch" = "main" ] && [[ "$url" == *"$own"* ]]; then
+	echo "Refused: main of $own is the site's source. The pages go to gh-pages." >&2
 	exit 1
 fi
 
@@ -38,11 +53,6 @@ cp -R "$root/build/." "$out/"
 # The token is that of the host the pages are served from, docs.klementine.net, so it is used
 # for the project's own site only: a dry run shows the pages as that site would get them, and a
 # copy pushed anywhere else counts nothing unless ANALYTICS_TOKEN is set (empty: no counting).
-own="klementine-net/klementine-net.github.io"
-url="$push"
-if [ -n "$push" ] && git -C "$root" remote get-url "$push" >/dev/null 2>&1; then
-	url="$(git -C "$root" remote get-url "$push")"
-fi
 if [ -z "${ANALYTICS_TOKEN+x}" ] && { [ -z "$push" ] || [[ "$url" == *"$own"* ]]; }; then
 	ANALYTICS_TOKEN=597da3a96c234d3ca16094a7722884af
 fi

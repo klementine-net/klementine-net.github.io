@@ -35,7 +35,8 @@ a written standard. Read README.md, then STANDARD.md.
   and look at the pictures. Where Node and pnpm are installed through asdf, call them by the
   absolute path of the install: the shims fail outside an interactive shell.
 - **Publishing is the maintainer's step.** `scripts/publish.sh` is a dry run unless it is told
-  to push. It adds the visit counter (Cloudflare Web Analytics, no cookies) to the published
+  to push. The source is `main`; the built pages are the one commit of `gh-pages`, which GitHub
+  Pages serves, and the script refuses to push to `main` of this repository. It adds the visit counter (Cloudflare Web Analytics, no cookies) to the published
   pages; the counter is in no source file, and the pages say that visits are counted. A test in
   a browser must never reach it: the test helpers let no request leave the machine.
 - **The docs read as published.** No local paths or anything private in code, docs or commit
