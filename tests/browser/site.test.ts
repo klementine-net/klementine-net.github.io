@@ -389,6 +389,89 @@ test('svelte-sheet: every example on the scripting page runs the code it shows',
 	});
 });
 
+test('svelte-sheet: every example on the kinds page runs the code it shows, and the page’s own kind is drawn', async () => {
+	await on('/svelte-sheet/docs/kinds/', {}, async (page) => {
+		const buttons = page.getByRole('button', { name: 'Run' });
+		const answers = page.locator('article [aria-live="polite"]');
+		assert.equal(await buttons.count(), 4);
+		// An example is brought to the bottom of the screen, under the sheet, before it is run.
+		const run = async (at: number) => {
+			await buttons.nth(at).evaluate((button) => button.scrollIntoView({ block: 'end' }));
+			await buttons.nth(at).click();
+		};
+		const sheet = page.locator('.ks-root').first();
+		assert.deepEqual(await cells(page), []);
+		// The library's own kinds: boxes, lists, and a graph copied down with its range.
+		await run(0);
+		assert.equal(await answers.nth(0).textContent(), 'G3 draws D3:F3.');
+		await sheet.locator('.ks-check').first().waitFor();
+		assert.equal(await sheet.locator('.ks-check').count(), 2);
+		assert.equal(await sheet.locator('.ks-check[data-on]').count(), 1);
+		assert.equal(await sheet.locator('.ks-drop-caret').count(), 2);
+		assert.deepEqual(
+			await sheet
+				.locator('.ks-spark polyline')
+				.evaluateAll((lines) => lines.map((line) => line.getAttribute('points'))),
+			['0,100 50,0 100,66.67', '0,40 50,100 100,0']
+		);
+		// The sheet is the library: a press on a box ticks it, a list opens at its caret.
+		await sheet.locator('.ks-check:not([data-on])').click();
+		assert.equal(await sheet.locator('.ks-check[data-on]').count(), 2);
+		await sheet.locator('.ks-drop-caret').last().click();
+		await sheet.locator('.ks-picker').waitFor();
+		await sheet.locator('.ks-option', { hasText: 'Done' }).click();
+		assert.equal(await sheet.locator('.ks-picker').count(), 0);
+		assert.ok((await cells(page)).includes('Done'));
+		// The page's own kind, set on two cells: three stars each, two of them given in H2.
+		await run(1);
+		assert.equal(await answers.nth(1).textContent(), 'H2:H3 are ratings. H2 holds 2.');
+		const stars = sheet.locator('.ks-cell[data-cell="rating"] button');
+		await stars.first().waitFor();
+		assert.equal(await stars.count(), 6);
+		assert.equal(await sheet.locator('.ks-cell[data-cell="rating"] button.given').count(), 2);
+		// Its view writes through the editor: a press on the third star gives three.
+		await stars.nth(2).click();
+		assert.equal(await sheet.locator('.ks-cell[data-cell="rating"] button.given').count(), 3);
+		await picture(page, 'sheet-docs-kinds-light');
+		// Nine stars of three: refused from code, kept and marked when typed.
+		await run(2);
+		assert.equal(
+			await answers.nth(2).textContent(),
+			'Written by code: value_invalid. Typed: kept, and H3 is marked (true).'
+		);
+		assert.equal(await sheet.locator('.ks-cell[data-invalid]').count(), 1);
+		assert.equal(
+			await sheet
+				.locator('.ks-cell[data-invalid]')
+				.textContent()
+				.then((t) => t?.trim()),
+			'9'
+		);
+		// Coloured by their trend: the first week ends above where it began, the second below.
+		await run(3);
+		assert.equal(await answers.nth(3).textContent(), 'G2 stands up, G3 stands down.');
+		assert.deepEqual(
+			await sheet
+				.locator('.ks-cell[data-cell="sparkline"]')
+				.evaluateAll((graphs) =>
+					graphs.map((graph) => [
+						graph.getAttribute('data-tone'),
+						getComputedStyle(graph.querySelector('polyline')!).stroke
+					])
+				),
+			[
+				['up', 'rgb(47, 125, 82)'],
+				['down', 'rgb(178, 58, 46)']
+			]
+		);
+		// The code shown is the files that ran: the kind's class, its view, its plugin.
+		const shown = (await page.locator('pre.shiki').allTextContents()).join('\n');
+		assert.match(shown, /class RatingCellUtil extends CellUtil<RatingProps>/);
+		assert.match(shown, /editor\.setValue\(cell, i \+ 1\)/);
+		assert.match(shown, /views: \{ rating: RatingView \}/);
+	});
+});
+
 test('svelte-sheet: the formulas work out, the functions are the engine’s, the reference is the source', async () => {
 	await on('/svelte-sheet/docs/formulas/', {}, async (page) => {
 		const shown = await cells(page);
