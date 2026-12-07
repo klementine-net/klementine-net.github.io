@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import type { Manifest } from '../scripts/lib/manifest.ts';
-import { registry, type Origin } from '../scripts/sync.ts';
+import { pageFile, registry, type Origin } from '../scripts/sync.ts';
 
 /*
  * What was pulled into content/ (run `pnpm sync` first), held against the two promises of the
@@ -113,5 +113,17 @@ test('the library an example runs is the package installed from npm, in the docs
 			assert.equal(readJson(real).version, origin.installed);
 		}
 		assert.equal(origin.version, origin.installed, `${name}: the docs are for another version`);
+	}
+});
+
+test('a library’s docs folder has a file for every page it lists, and is no package', () => {
+	for (const { name, folder, manifest } of libraries) {
+		const docs = join(folder, 'docs');
+		assert.equal(manifest.name, name);
+		for (const page of manifest.navigation.flatMap((section) => section.pages)) {
+			if (!page.from) assert.ok(pageFile(docs, page.path), `${name}: no file for "${page.title}"`);
+		}
+		// A docs folder is no package: its files find `#docs` through the site's own package.json.
+		assert.equal(existsSync(join(docs, 'package.json')), false);
 	}
 });

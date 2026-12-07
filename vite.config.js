@@ -19,9 +19,9 @@ import { homeSections, scrollTables } from './scripts/lib/rehype.ts';
 const root = import.meta.dirname;
 const content = join(root, 'content');
 
-/** The library a file of the docs belongs to: the folder it was pulled into, or proposed from. */
+/** The library a file of the docs belongs to: the folder it was pulled into. */
 const libraryOf = (/** @type {string | undefined} */ file) =>
-	/\/(?:content|proposed)\/([^/]+)\//.exec(file?.replaceAll(sep, '/') ?? '')?.[1];
+	/\/content\/([^/]+)\//.exec(file?.replaceAll(sep, '/') ?? '')?.[1];
 
 /*
  * A demo app's own controls are part of a library's docs: its examples import them by the
@@ -117,9 +117,7 @@ const homes = mdsvex({
 const isHome = (/** @type {string} */ filename) => {
 	const name = libraryOf(filename);
 	if (!name) return false;
-	const folder = filename.replaceAll(sep, '/').includes('/proposed/')
-		? join(root, 'proposed', name, 'docs')
-		: join(content, name, 'docs');
+	const folder = join(content, name, 'docs');
 	const manifest = join(folder, 'docs.json');
 	if (!existsSync(manifest)) return false;
 	const sections = JSON.parse(readFileSync(manifest, 'utf8')).home?.sections;

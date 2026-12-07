@@ -1,16 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { faults, readManifest } from '../scripts/lib/manifest.ts';
-import { pageFile } from '../scripts/sync.ts';
+import { faults } from '../scripts/lib/manifest.ts';
 
 /*
- * The standard (STANDARD.md) as the schema enforces it, and the docs folders proposed for
- * the libraries (proposed/) held against it.
+ * The standard (STANDARD.md) as the schema enforces it. The libraries' own docs folders are
+ * held against it when they are pulled (scripts/sync.ts) and in tests/content.test.ts.
  */
 
-const proposed = join(import.meta.dirname, '../proposed');
 const fixture = join(import.meta.dirname, 'fixtures/library/docs');
 const good = () => JSON.parse(readFileSync(join(fixture, 'docs.json'), 'utf8'));
 
@@ -52,21 +50,4 @@ test('the reference is read from a class or from an entry’s components, never 
 	assert.deepEqual(withApi({ id: 'A', components: true, file: 'a.ts' }), []);
 	assert.notDeepEqual(withApi({ id: 'A', class: 'A', components: true, file: 'a.ts' }), []);
 	assert.notDeepEqual(withApi({ id: 'A', class: 'A' }), []);
-});
-
-test('each proposed docs folder follows the standard, and has a file for every page it lists', () => {
-	const names = readdirSync(proposed).filter((name) =>
-		existsSync(join(proposed, name, 'docs/docs.json'))
-	);
-	assert.deepEqual(names, ['svelte-draw', 'svelte-sheet']);
-	for (const name of names) {
-		const docs = join(proposed, name, 'docs');
-		const manifest = readManifest(docs);
-		assert.equal(manifest.name, name);
-		for (const page of manifest.navigation.flatMap((section) => section.pages)) {
-			if (!page.from) assert.ok(pageFile(docs, page.path), `${name}: no file for "${page.title}"`);
-		}
-		// A docs folder is no package: its files find `#docs` through the site's own package.json.
-		assert.equal(existsSync(join(docs, 'package.json')), false);
-	}
 });

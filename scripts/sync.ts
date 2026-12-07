@@ -47,8 +47,6 @@ export interface Library {
 export interface Origin {
 	from: 'checkout' | 'github';
 	ref: string;
-	/** Whether the docs folder is the repository's own, or the one proposed for it here. */
-	docs: 'repository' | 'proposed';
 	/** The version of the package in the repository, and the one the site has installed. */
 	version: string;
 	installed: string;
@@ -167,11 +165,9 @@ export function pull(
 	root: string,
 	{ from, strict, into = content }: { from: Origin['from']; strict: boolean; into?: string }
 ): Origin {
-	const own = join(root, 'docs');
-	const proposed = join(site, 'proposed', library.name, 'docs');
-	const docs = existsSync(join(own, 'docs.json')) ? own : proposed;
+	const docs = join(root, 'docs');
 	if (!existsSync(join(docs, 'docs.json')))
-		throw new Error(`${library.name}: no docs/docs.json in ${root}, and none proposed here`);
+		throw new Error(`${library.name}: no docs/docs.json in ${root}`);
 	const manifest = readManifest(docs);
 	if (manifest.name !== library.name)
 		throw new Error(`${library.name}: its manifest names it "${manifest.name}"`);
@@ -219,7 +215,6 @@ export function pull(
 	const origin: Origin = {
 		from,
 		ref: library.ref,
-		docs: docs === own ? 'repository' : 'proposed',
 		version,
 		installed: have
 	};
@@ -241,9 +236,7 @@ export async function sync({ github = false, only = [] as string[] } = {}) {
 		const origin = pull(library, root, { from: local ? 'checkout' : 'github', strict: !local });
 		names.add(library.name);
 		const where = local ? `the checkout ${root}` : `${library.repository} at ${library.ref}`;
-		const whose =
-			origin.docs === 'proposed' ? ' (docs: proposed/, the repository has none yet)' : '';
-		console.log(`${library.name} ${origin.version}: from ${where}${whose}`);
+		console.log(`${library.name} ${origin.version}: from ${where}`);
 	}
 	// A library that left the list leaves the site (node_modules holds the links to the demo apps).
 	for (const name of existsSync(content) ? readdirSync(content) : []) {

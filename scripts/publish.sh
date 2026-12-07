@@ -13,8 +13,7 @@
 # What goes out is built from GitHub, never from a library's checkout on this machine: every
 # library's repository at the ref libraries.json names, each as the package installed from npm
 # (scripts/build.ts --github). A library whose repository is at another version than the
-# installed package stops the build. (While a library has no docs folder of its own, its pages
-# are the ones in proposed/ of this repository, as they are in the working tree.)
+# installed package stops the build.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"

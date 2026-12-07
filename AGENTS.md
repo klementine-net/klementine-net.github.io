@@ -18,12 +18,10 @@ a written standard. Read README.md, then STANDARD.md.
   finds the library in this repository's `node_modules`, in the version `package.json` pins.
   Never point a page at a library's checkout, and never install a library from a path.
 - **`content/` and `.cache/` are made by `scripts/sync.ts`** and git ignores them. Do not edit
-  them: change the library's docs folder (or `proposed/<name>/docs` while the library does not
-  carry one) and pull again.
-- **`proposed/` is a copy for a move that is not done.** It holds the docs folders proposed for
-  svelte-draw and svelte-sheet, made from the sites inside their repositories. Those
-  repositories are public and their sites are live: nothing in them is changed from here, and
-  nothing is published from here, without the maintainer's word.
+  them: change the library's docs folder, in its own repository, and pull again.
+- **A library's docs are changed in its repository.** Those repositories are public: nothing
+  in them is changed from here, and nothing is published from here, without the maintainer's
+  word.
 - **Every address of the old sites stays.** `/svelte-draw/…` and `/svelte-sheet/…` are what
   people have links to. `tests/build.test.ts` holds the build against the list of the old
   sites' files and names each address that changes, with its reason: an address may join that

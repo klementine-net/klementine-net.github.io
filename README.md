@@ -90,19 +90,9 @@ The pages are never on `main`: a publish replaces its branch with one commit, so
 refuses `main` of this repository. Another remote or branch can be named
 (`--push <remote> [branch]`).
 
-What goes out is always built from the libraries' repositories on GitHub, at their refs (and,
-for a library that has no `docs/` folder yet, from `proposed/` here). The published pages count
-visits without cookies
-(Cloudflare Web Analytics, no personal data); the counter is added by this script and is in no
+What goes out is always built from the libraries' repositories on GitHub, at their refs. The
+published pages count visits without cookies (Cloudflare Web Analytics, no personal data); the counter is added by this script and is in no
 source file, and the pages say that visits are counted.
-
-## The docs folders in `proposed/`
-
-svelte-draw and svelte-sheet each had a documentation site of their own, inside their
-repository. `proposed/<name>/docs` is each one's docs folder as the standard asks for it, made
-from that site (`scripts/propose.ts` makes the part that follows a rule; `proposed/README.md`
-lists what was written by hand). The site builds from these while the libraries do not carry a
-`docs/` folder yet; when one does, its own folder is used and the proposed one is deleted.
 
 ## Licence
 

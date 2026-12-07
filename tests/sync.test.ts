@@ -48,7 +48,6 @@ test('a library is pulled: its docs, its demo app without what was installed in 
 	assert.deepEqual(origin, {
 		from: 'github',
 		ref: 'v1.0.0',
-		docs: 'repository',
 		version: installed,
 		installed
 	});
