@@ -123,7 +123,7 @@ test('the first page lists the libraries, each with its ways in, in light and in
 		// What the examples run: the version of each package the site has installed.
 		const text = (await page.locator('main').textContent()) ?? '';
 		assert.match(text, /@klementine\/svelte-draw\s+0\.1\.2/);
-		assert.match(text, /@klementine\/svelte-sheet\s+0\.3\.0/);
+		assert.match(text, /@klementine\/svelte-sheet\s+0\.4\.0/);
 		assert.match(text, /@klementine\/svelte-board\s+0\.3\.0/);
 		assert.match(text, /@klementine\/hyades\s+0\.2\.0/);
 		assert.equal(await scrollsSideways(page), false);
@@ -345,7 +345,7 @@ test('svelte-sheet: every example on the scripting page runs the code it shows',
 	await on('/svelte-sheet/docs/scripting/', {}, async (page) => {
 		const buttons = page.getByRole('button', { name: 'Run' });
 		const answers = page.locator('article [aria-live="polite"]');
-		assert.equal(await buttons.count(), 6);
+		assert.equal(await buttons.count(), 7);
 		// The sheet keeps the height the page gives it (320px here) and scrolls inside itself.
 		const sheet = (await page.locator('.live-sheet').boundingBox())!;
 		assert.equal(sheet.height, 320);
@@ -365,16 +365,24 @@ test('svelte-sheet: every example on the scripting page runs the code it shows',
 		await run(2);
 		assert.equal(await answers.nth(2).textContent(), 'D2:D4 is selected.');
 		assert.ok((await cells(page)).includes('$1,440'));
+		// A row put in above the pens: the totals move down a row, and their range grows with it.
 		await run(3);
-		assert.equal(await answers.nth(3).textContent(), '3 records written, 0 removed.');
-		assert.ok((await cells(page)).includes('Average price'));
+		assert.equal(
+			await answers.nth(3).textContent(),
+			'The totals stand in row 5 now, and B5 reads =SUM(B2:B4).'
+		);
+		assert.ok((await cells(page)).includes('Envelopes'));
+		assert.ok((await cells(page)).includes('$1,615'));
 		await run(4);
+		assert.equal(await answers.nth(4).textContent(), '3 records written, 0 removed.');
+		assert.ok((await cells(page)).includes('Average price'));
+		await run(5);
 		assert.match(
-			(await answers.nth(4).textContent()) ?? '',
-			/^A1:D6: 6 rows, kept as \d+ records\.$/
+			(await answers.nth(5).textContent()) ?? '',
+			/^A1:D7: 7 rows, kept as \d+ records\.$/
 		);
 		await picture(page, 'sheet-docs-scripting-light');
-		await run(5);
+		await run(6);
 		await page.waitForFunction(
 			() =>
 				![...document.querySelectorAll('.ks-cell')].some((cell) =>
@@ -503,9 +511,11 @@ test('svelte-sheet: the formulas work out, the functions are the engine’s, the
 			'Typing',
 			'Changing',
 			'Copying',
+			'Rows and columns',
 			'State',
 			'Reading',
-			'Writing'
+			'Writing',
+			'Rows and columns'
 		]);
 		// The places a link can point at inside the page are the ones it had.
 		for (const id of ['editor', 'sheet', 'cellutil', 'components', 'functions', 'component-Grid']) {
