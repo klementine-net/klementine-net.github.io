@@ -122,8 +122,8 @@ test('the first page lists the libraries, each with its ways in, in light and in
 		]);
 		// What the examples run: the version of each package the site has installed.
 		const text = (await page.locator('main').textContent()) ?? '';
-		assert.match(text, /@klementine\/svelte-draw\s+0\.1\.1/);
-		assert.match(text, /@klementine\/svelte-sheet\s+0\.1\.0/);
+		assert.match(text, /@klementine\/svelte-draw\s+0\.1\.2/);
+		assert.match(text, /@klementine\/svelte-sheet\s+0\.3\.0/);
 		assert.match(text, /@klementine\/svelte-board\s+0\.3\.0/);
 		assert.match(text, /@klementine\/hyades\s+0\.2\.0/);
 		assert.equal(await scrollsSideways(page), false);
@@ -414,6 +414,7 @@ test('svelte-sheet: the formulas work out, the functions are the engine’s, the
 		assert.deepEqual(await page.locator('article h3').allTextContents(), [
 			'State',
 			'Reading',
+			'Kinds',
 			'Document',
 			'Selecting',
 			'Typing',
@@ -424,7 +425,7 @@ test('svelte-sheet: the formulas work out, the functions are the engine’s, the
 			'Writing'
 		]);
 		// The places a link can point at inside the page are the ones it had.
-		for (const id of ['editor', 'sheet', 'components', 'functions', 'component-Grid']) {
+		for (const id of ['editor', 'sheet', 'cellutil', 'components', 'functions', 'component-Grid']) {
 			assert.equal(await page.locator(`#${id}`).count(), 1, `#${id} is gone`);
 		}
 	});

@@ -2,12 +2,12 @@
 	{
 		"name": "svelte-draw",
 		"repository": "klementine-net/svelte-draw",
-		"ref": "565e6ac365eaf9a84444f4f1436f839987aa2748"
+		"ref": "a1765f04193d9df5d5a0a73a5ea48ff9284e4e5a"
 	},
 	{
 		"name": "svelte-sheet",
 		"repository": "klementine-net/svelte-sheet",
-		"ref": "v0.1.0"
+		"ref": "2bb5378a3f8089be987e90a54e42fdf2b970417b"
 	},
 	{
 		"name": "svelte-board",

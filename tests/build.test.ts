@@ -88,8 +88,9 @@ test('every address of the sites this one replaces is in the build, or is named 
 	}
 	assert.deepEqual(missing, [], 'addresses of the live sites that the build does not have');
 	// Every page a person can have a link to is kept: the homes, the docs pages, the demos, the
-	// pictures and icons, the front page and its CNAME. 2 × (home + 9 pages + demo + 2 files) + 4.
-	assert.equal(kept, 30);
+	// pictures and icons, the front page and its CNAME. svelte-draw: home + 9 pages + demo + 2
+	// files; svelte-sheet: the same with 10 pages; the front page's 4.
+	assert.equal(kept, 31);
 	// Each reason is used, so the list above names nothing that is not so.
 	assert.equal(changed.size, CHANGED.length);
 });
@@ -98,9 +99,13 @@ test('every page of the old sites is a page of the new one at the same address, 
 	for (const { name } of registry()) {
 		const manifest: Manifest = readJson(join(site, 'content', name, 'docs/docs.json'));
 		const titles = manifest.navigation.flatMap((section) => section.pages);
-		// A library whose old site this one replaces keeps all of its 9 pages; a library that
-		// had none has the pages its manifest lists.
-		if (live.sites.some((each) => each.base === `/${name}`)) assert.equal(titles.length, 9);
+		// A library whose old site this one replaces keeps every page that site had, and lists no
+		// other; a library that had none has the pages its manifest lists.
+		const old = live.sites.find((each) => each.base === `/${name}`);
+		if (old) {
+			const before = old.files.filter((file) => /^docs\/(?:[\w-]+\/)?index\.html$/.test(file));
+			assert.equal(titles.length, before.length, `${name}: as many pages as its old site had`);
+		}
 		for (const page of titles) {
 			const file = join(build, name, 'docs', page.path, 'index.html');
 			assert.ok(existsSync(file), `${name}: /docs/${page.path}/ is not built`);
