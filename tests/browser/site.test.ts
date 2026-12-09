@@ -133,7 +133,7 @@ test('the first page lists the libraries, each with its ways in, in light and in
 		// What the examples run: the version of each package the site has installed.
 		const text = (await page.locator('main').textContent()) ?? '';
 		assert.match(text, /@klementine\/svelte-draw\s+0\.1\.2/);
-		assert.match(text, /@klementine\/svelte-sheet\s+0\.6\.0/);
+		assert.match(text, /@klementine\/svelte-sheet\s+0\.6\.1/);
 		assert.match(text, /@klementine\/svelte-board\s+0\.3\.1/);
 		assert.match(text, /@klementine\/hyades\s+0\.2\.0/);
 		assert.equal(await scrollsSideways(page), false);
