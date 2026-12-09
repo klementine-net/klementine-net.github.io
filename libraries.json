@@ -12,7 +12,7 @@
 	{
 		"name": "svelte-board",
 		"repository": "klementine-net/svelte-board",
-		"ref": "ce381ade778c1da847adc1269f70688672f22b7f"
+		"ref": "v0.3.1"
 	},
 	{
 		"name": "hyades",

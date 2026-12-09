@@ -79,6 +79,16 @@ async function press(page: Page, left: number, width: number, row: number) {
 	await page.mouse.click(body.x + left + width / 2, body.y + row * 30 + 15);
 }
 
+/** The shadows of the page's buttons that are more than a fine line around them. */
+const raised = (page: Page) =>
+	page.locator('.button').evaluateAll((buttons) =>
+		buttons
+			.map((button) => getComputedStyle(button).boxShadow)
+			.filter((shadow) => shadow !== 'none')
+			// Without its colour, a fine line is no way off, not blurred, and 1px wide.
+			.filter((shadow) => shadow.replace(/^[a-z-]+\([^)]*\)\s*/, '') !== '0px 0px 0px 1px')
+	);
+
 /** True when the page is wider than the screen, which it must never be. */
 const scrollsSideways = (page: Page) =>
 	page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -124,7 +134,7 @@ test('the first page lists the libraries, each with its ways in, in light and in
 		const text = (await page.locator('main').textContent()) ?? '';
 		assert.match(text, /@klementine\/svelte-draw\s+0\.1\.2/);
 		assert.match(text, /@klementine\/svelte-sheet\s+0\.6\.0/);
-		assert.match(text, /@klementine\/svelte-board\s+0\.3\.0/);
+		assert.match(text, /@klementine\/svelte-board\s+0\.3\.1/);
 		assert.match(text, /@klementine\/hyades\s+0\.2\.0/);
 		assert.equal(await scrollsSideways(page), false);
 		await picture(page, 'front-light');
@@ -198,6 +208,32 @@ test('from one library the header leads to the other, and back to the list of al
 		await page.keyboard.press('Enter');
 		await page.waitForURL((url) => url.pathname === '/');
 		assert.equal(await page.locator('h1').textContent(), 'Documentation');
+	});
+});
+
+test('a button is flat, and what a finger can hit of it is 44px high', async () => {
+	// The one that matters and the key in the header, then the keys that run an example.
+	for (const path of ['/svelte-sheet/', '/svelte-sheet/docs/scripting/']) {
+		for (const scheme of [{}, DARK]) {
+			await on(path, scheme, async (page) => {
+				assert.ok((await page.locator('.button').count()) > 0, `${path} has no button`);
+				assert.deepEqual(await raised(page), [], `a button on ${path} is raised`);
+			});
+		}
+	}
+	await on('/svelte-sheet/', PHONE, async (page) => {
+		assert.deepEqual(await raised(page), [], 'a button on a phone is raised');
+		for (const button of [
+			page.getByRole('link', { name: 'Get started' }),
+			page.getByRole('button', { name: 'Menu' })
+		]) {
+			const reach = await button.evaluate(
+				(element) =>
+					element.getBoundingClientRect().height -
+					2 * parseFloat(getComputedStyle(element, '::before').top)
+			);
+			assert.ok(reach >= 44, `a button can be hit on ${reach}px`);
+		}
 	});
 });
 
