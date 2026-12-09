@@ -1,6 +1,7 @@
 /*
  * The site's few controls: a button in three kinds, and the phone's menu. Plain classes on
- * the site's paper and ink (app.css).
+ * the site's paper and ink (app.css). A button is flat, a fill with a fine line at most: a
+ * shadow is cast only by what floats over the page, the phone's menu and the list of libraries.
  */
 
 .button {
@@ -10,8 +11,8 @@
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
-	height: 40px;
-	padding: 0 16px;
+	height: 36px;
+	padding: 0 14px;
 	border: 0;
 	border-radius: 9999px;
 	font: inherit;
@@ -33,13 +34,17 @@
 .button:active {
 	scale: 0.97;
 }
+/* It is 36px high; what a finger can hit is 44px. The key is smaller, with a reach of its own. */
+.button:not([data-kind='key'])::before {
+	content: '';
+	position: absolute;
+	inset: -4px 0;
+}
 /* The one button that matters on a page: filled with ink. */
 .button[data-kind='primary'] {
 	background: var(--ink);
 	color: var(--paper);
-	box-shadow:
-		0 0 0 1px var(--line),
-		0 1px 2px light-dark(rgb(36 35 29 / 0.16), rgb(0 0 0 / 0.5));
+	box-shadow: 0 0 0 1px var(--line);
 }
 .button[data-kind='primary']:hover {
 	background: color-mix(in oklab, var(--ink) 88%, var(--paper));
@@ -51,10 +56,7 @@
 	padding: 0 10px;
 	background: var(--key);
 	color: var(--ink);
-	box-shadow:
-		inset 0 1px 0 light-dark(rgb(255 255 255 / 0), rgb(255 248 235 / 0.08)),
-		0 0 0 1px var(--line),
-		0 1px 2px light-dark(rgb(36 35 29 / 0.16), rgb(0 0 0 / 0.5));
+	box-shadow: 0 0 0 1px var(--line);
 	font-size: 0.8125rem;
 	line-height: 1rem;
 	letter-spacing: 0.01em;

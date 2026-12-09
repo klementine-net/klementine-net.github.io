@@ -31,6 +31,10 @@ itself. There is no colour but what a live example brings (what someone draws on
   `--ink3` for captions), defined once in `src/app.css`, light and dark. No accent: a link is
   ink and underlined, the one button that matters is filled with ink. Light and dark follow
   the system.
+- **Flat:** nothing on the page is raised. A button is a fill with a fine line around it; a
+  shadow is cast only by what floats over the page, the phone's menu and the list of libraries.
+- **Buttons:** 36px high with 14px at the sides, and what a finger can hit is 44px high. The
+  key is the small one, 28px.
 
 ## Elements and their jobs
 
