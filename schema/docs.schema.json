@@ -1,0 +1,194 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "https://docs.klementine.net/schema/docs.schema.json",
+	"title": "docs.json",
+	"description": "What a library says about itself so that the documentation website can show it: docs/docs.json in the library's repository. Every path is from the docs folder unless it says otherwise.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["standard", "name", "tagline", "description", "package", "repository", "navigation"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"standard": {
+			"description": "The version of the standard the folder follows.",
+			"const": 1
+		},
+		"name": {
+			"description": "The library's name, which is also its address on the site: /<name>/.",
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9-]*$",
+			"not": { "enum": ["schema", "demo", "docs", "static", "assets"] }
+		},
+		"tagline": {
+			"description": "What it is, in one short sentence. The headline of its home page.",
+			"type": "string",
+			"minLength": 1
+		},
+		"description": {
+			"description": "What it is, in one or two sentences: for the list of libraries and for search engines.",
+			"type": "string",
+			"minLength": 1
+		},
+		"package": {
+			"description": "Its name on npm. The site installs this package; every example runs it.",
+			"type": "string",
+			"minLength": 1
+		},
+		"repository": {
+			"description": "Where the code is.",
+			"type": "string",
+			"pattern": "^https://github\\.com/[^/]+/[^/]+$"
+		},
+		"branch": {
+			"description": "The branch a page is edited on. \"main\" when left out.",
+			"type": "string"
+		},
+		"license": { "description": "Its licence, as an SPDX name.", "type": "string" },
+		"icon": {
+			"description": "The icon a browser shows for its pages: a file in static/.",
+			"type": "string",
+			"pattern": "^static/"
+		},
+		"notice": {
+			"description": "The one warning a reader should see where they arrive (early development). Shown by <Notice />.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["title", "text"],
+			"properties": {
+				"title": { "type": "string" },
+				"text": {
+					"description": "One paragraph. Links are written as in Markdown, from the library's home.",
+					"type": "string"
+				}
+			}
+		},
+		"home": {
+			"description": "The library's home page, /<name>/. Without it the home is made from the tagline and the description.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["lead"],
+			"properties": {
+				"lead": { "description": "The paragraph under the headline.", "type": "string" },
+				"start": {
+					"description": "The page \"Get started\" leads to, by its path. The introduction when left out.",
+					"type": "string"
+				},
+				"example": {
+					"description": "A live example to try, under the lead: a component in examples/.",
+					"type": "string",
+					"pattern": "^examples/.+\\.svelte$"
+				},
+				"caption": { "description": "The line under the example.", "type": "string" },
+				"sections": {
+					"description": "A Markdown file whose sections stand under the example, two to a row.",
+					"type": "string",
+					"pattern": "\\.md$"
+				}
+			}
+		},
+		"navigation": {
+			"description": "The pages in reading order, in groups. The sidebar and the way to the next page are made from it.",
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["title", "pages"],
+				"properties": {
+					"title": { "type": "string" },
+					"pages": {
+						"type": "array",
+						"minItems": 1,
+						"items": { "$ref": "#/definitions/page" }
+					}
+				}
+			}
+		},
+		"api": {
+			"description": "What the API reference is read from. A page takes it with `import api from '#api'`.",
+			"type": "array",
+			"items": {
+				"oneOf": [{ "$ref": "#/definitions/apiClass" }, { "$ref": "#/definitions/apiComponents" }]
+			}
+		},
+		"demo": {
+			"description": "The demo app, served at /<name>/demo/.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["app"],
+			"properties": {
+				"app": {
+					"description": "The app's folder, from the repository's root: a Vite app with an index.html.",
+					"type": "string"
+				}
+			}
+		},
+		"dependencies": {
+			"description": "The packages the examples and the demo app import besides the library itself. The site must have each installed.",
+			"type": "array",
+			"items": { "type": "string" },
+			"uniqueItems": true
+		}
+	},
+	"definitions": {
+		"page": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["path", "title", "summary"],
+			"properties": {
+				"path": {
+					"description": "The page's address below /<name>/docs/, without slashes at its ends; \"\" is the introduction. The page is pages/<path>.md or pages/<path>.svelte (pages/index for the introduction).",
+					"type": "string",
+					"pattern": "^([a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*)?$"
+				},
+				"title": { "type": "string", "minLength": 1 },
+				"summary": {
+					"description": "One sentence: what the page is for. Shown under its title.",
+					"type": "string",
+					"minLength": 1
+				},
+				"from": {
+					"description": "Instead of a file in pages/: a Markdown file of the repository shown as it stands (from the repository's root), like FEATURES.md.",
+					"type": "string",
+					"pattern": "\\.md$"
+				}
+			}
+		},
+		"apiClass": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["id", "class", "file"],
+			"properties": {
+				"id": { "description": "The name a page asks for it by.", "type": "string" },
+				"class": { "description": "The class whose public members are listed.", "type": "string" },
+				"file": {
+					"description": "The source file the class is in, from the repository's root.",
+					"type": "string"
+				},
+				"sections": {
+					"description": "Group the members by the `// ── Name ──` comments in the class.",
+					"type": "boolean"
+				},
+				"firstSection": {
+					"description": "The title of the members before the first such comment.",
+					"type": "string"
+				}
+			}
+		},
+		"apiComponents": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["id", "components", "file"],
+			"properties": {
+				"id": { "type": "string" },
+				"components": {
+					"description": "List the Svelte components the file exports, each with the comment at its top.",
+					"const": true
+				},
+				"file": {
+					"description": "The package's entry file, from the repository's root.",
+					"type": "string"
+				}
+			}
+		}
+	}
+}
